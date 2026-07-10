@@ -49,6 +49,8 @@ streamlit run demo/app.py                                      # Faz 4: interakt
 python src/evaluate.py                                         # Faz 5: mAP + OCR dogruluk raporu
 ```
 
+Notebook'lar (`notebooks/`): `pipeline_demo.ipynb` tüm ANPR zincirini tek görselde adım adım gösterir; `explainability.ipynb` modelin plakayı nereye bakarak bulduğunu EigenCAM ile görselleştirir (önce `models/yolov8n_plate.pt` üretilmiş olmalı).
+
 ## Klasör Yapısı
 
 ```
@@ -73,7 +75,10 @@ turkish-anpr/
 │   ├── benchmark.py                # Faz 4: asama-bazli FPS olcumu
 │   └── evaluate.py                 # Faz 5: mAP + OCR dogruluk raporu
 ├── configs/yolov8n_plate.yaml
-├── notebooks/eda.ipynb
+├── notebooks/
+│   ├── eda.ipynb                   # Faz 1: goruntu/kutu boyut dagilimi
+│   ├── pipeline_demo.ipynb         # uctan uca: goruntu -> tespit -> on isleme -> OCR -> post-processing
+│   └── explainability.ipynb        # XAI: YOLO tespitinin EigenCAM ile gorsellestirilmesi
 ├── models/yolov8n_plate.pt         # egitilmis agirliklar
 ├── demo/app.py                     # Streamlit demo
 ├── outputs/
@@ -91,6 +96,7 @@ turkish-anpr/
 - [x] **Faz 3 — Ön İşleme + OCR + Türkçe Post-Processing**: deskew/CLAHE/denoise, EasyOCR, format doğrulama/karakter düzeltme.
 - [x] **Faz 4 — Uçtan Uca Pipeline + FPS**: `pipeline.py`, aşama-bazlı benchmark, Streamlit demo.
 - [x] **Faz 5 — Değerlendirme ve Rapor**: mAP tablosu, OCR karakter/plaka doğruluğu, bu README.
+- [x] **Açıklanabilirlik + uçtan uca notebook**: `notebooks/explainability.ipynb` (EigenCAM) ve `notebooks/pipeline_demo.ipynb`.
 
 ## Değerlendirme Metrikleri
 
@@ -134,10 +140,6 @@ Beklendiği gibi darboğaz OCR aşaması (plandaki tahminle uyumlu). ONNX'e çev
 - **Plaka tespiti verisi Türkiye'ye özel değil:** Genel/uluslararası bir plaka tespiti veri seti kullanıldı (bkz. Veri Seti) — tespit görevi domain-bağımsız olduğu için pratikte iyi çalıştı, ama Türk plakalarına özel bir fine-tuning yapılmadı.
 - **Windows + `workers>0` uyumsuzluğu:** İlk eğitim denemesinde ultralytics'in çoklu-worker DataLoader'ı "Starting training" sonrası hiçbir epoch ilerlemeden donmuştu (GPU %0, onlarca kısa ömürlü Python alt-süreci sürekli yeniden başlıyordu) — `workers: 0` ile çözüldü, tek süreçli veri yükleme biraz daha yavaş ama güvenilir.
 
-## CV Cümlesi
+## Notlar
 
-> "YOLOv8 tabanlı plaka tespiti (mAP50 0.99) ve EasyOCR ile karakter okumayı birleştiren, Türkçe plaka formatına özel post-processing katmanı (format doğrulama + karakter karışıklığı düzeltme) içeren gerçek zamanlı ANPR sistemi geliştirdim; ~25 FPS uçtan uca hız ve %95.7 karakter-seviyesi / %79.7 plaka-seviyesi OCR doğruluğu elde ettim."
-
-## Kaynak
-
-Bu proje, [cv-projeleri-plani.md](../cv-projeleri-plani.md) dosyasındaki Proje 2 planına göre yapılandırılmıştır; veri seti seçimi, OCR motoru ve perspektif düzeltme kapsamı gerçek ortam/veri araştırmasıyla revize edilmiştir (bkz. yukarıdaki "Teknoloji Yığını ve Plandan Sapmalar").
+Veri seti seçimi (Roboflow Universe yerine HF Hub mirror), OCR motoru (PaddleOCR yerine EasyOCR) ve perspektif düzeltme kapsamı, geliştirme sırasındaki gerçek ortam/veri kısıtlarına göre belirlenmiştir (bkz. yukarıdaki "Teknoloji Yığını ve Plandan Sapmalar").
