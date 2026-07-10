@@ -134,9 +134,6 @@ Beklendiği gibi darboğaz OCR aşaması (plandaki tahminle uyumlu). ONNX'e çev
 - **Plaka tespiti verisi Türkiye'ye özel değil:** Genel/uluslararası bir plaka tespiti veri seti kullanıldı (bkz. Veri Seti) — tespit görevi domain-bağımsız olduğu için pratikte iyi çalıştı, ama Türk plakalarına özel bir fine-tuning yapılmadı.
 - **Windows + `workers>0` uyumsuzluğu:** İlk eğitim denemesinde ultralytics'in çoklu-worker DataLoader'ı "Starting training" sonrası hiçbir epoch ilerlemeden donmuştu (GPU %0, onlarca kısa ömürlü Python alt-süreci sürekli yeniden başlıyordu) — `workers: 0` ile çözüldü, tek süreçli veri yükleme biraz daha yavaş ama güvenilir.
 
-## CV Cümlesi
-
-> "YOLOv8 tabanlı plaka tespiti (mAP50 0.99) ve EasyOCR ile karakter okumayı birleştiren, Türkçe plaka formatına özel post-processing katmanı (format doğrulama + karakter karışıklığı düzeltme) içeren gerçek zamanlı ANPR sistemi geliştirdim; ~25 FPS uçtan uca hız ve %95.7 karakter-seviyesi / %79.7 plaka-seviyesi OCR doğruluğu elde ettim."
 
 ## Kaynak
 
