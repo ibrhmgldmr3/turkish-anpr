@@ -1,0 +1,22 @@
+data:
+  data_yaml: data/processed/data.yaml
+
+model:
+  base_weights: yolov8n.pt
+  name: yolov8n_plate
+
+train:
+  epochs: 60
+  imgsz: 640
+  batch: 16
+  patience: 15
+  seed: 42
+  device: 0
+  # workers=0: Windows'ta ultralytics'in coklu-worker DataLoader'i "Starting
+  # training" sonrasi hicbir epoch ilerlemeden (GPU %0, onlarca kisa omurlu
+  # python alt-sureci) donuyordu - tek surecli veri yuklemeye dusuruldu.
+  workers: 0
+
+output:
+  project: outputs/runs
+  weights_dir: models

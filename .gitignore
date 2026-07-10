@@ -1,0 +1,28 @@
+# Veri
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/NOTES.md
+data/processed/*
+!data/processed/.gitkeep
+
+# Egitim ciktilari
+outputs/runs/*
+!outputs/runs/.gitkeep
+outputs/predictions/*
+!outputs/predictions/.gitkeep
+outputs/train_log.txt
+outputs/benchmark.json
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+*.onnx
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Ortam
+.venv/
+venv/

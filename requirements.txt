@@ -1,0 +1,14 @@
+ultralytics
+torch
+torchvision
+opencv-python
+easyocr
+datasets
+huggingface_hub
+rapidfuzz
+pandas
+numpy
+matplotlib
+pyyaml
+streamlit
+jupyter
